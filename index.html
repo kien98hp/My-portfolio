@@ -343,11 +343,25 @@
         let homeRendered = false;
         let galleryRenderToken = 0;
 
-        const ROW_SIZES = {
-            2: '(max-width: 768px) 95vw, 48vw',
-            3: '(max-width: 768px) 95vw, 32vw',
-            4: '(max-width: 768px) 95vw, (max-width: 1024px) 48vw, 24vw'
+        const ROW_CONFIG = {
+            2: { ratio: 1, desktopVw: 48, tabletVw: 48 },
+            3: { ratio: 0.8, desktopVw: 32, tabletVw: 32 },
+            4: { ratio: 0.75, desktopVw: 24, tabletVw: 48 }
         };
+
+        // Account for object-fit: cover magnification when a wider photo fills a taller card, plus hover zoom (1.05x)
+        function buildThumbSizes(rowCount, thumbUrl) {
+            const cfg = ROW_CONFIG[rowCount] || { ratio: 0.8, desktopVw: 33, tabletVw: 33 };
+            const imgRatio = getKnownRatio(thumbUrl) || 1.25;
+            const boost = Math.max(1, imgRatio / cfg.ratio) * 1.1;
+            const mob = Math.min(190, Math.round(96 * boost));
+            const tab = Math.min(160, Math.round(cfg.tabletVw * boost));
+            const desk = Math.min(140, Math.round(cfg.desktopVw * boost));
+            if (cfg.tabletVw !== cfg.desktopVw) {
+                return `(max-width: 768px) ${mob}vw, (max-width: 1024px) ${tab}vw, ${desk}vw`;
+            }
+            return `(max-width: 768px) ${mob}vw, ${desk}vw`;
+        }
 
         function renderHomeGrid() {
             if (homeRendered) return;
@@ -382,14 +396,14 @@
                     img.loading = isFirstRow ? 'eager' : 'lazy';
                     if (isFirstRow) img.fetchPriority = 'high';
 
-                    const srcset = buildSrcset(p.thumb, [480, 800, 1200], 'auto');
+                    const srcset = buildSrcset(p.thumb, [900, 1280, 1680, 2200], 'auto:good');
                     if (srcset) {
                         img.srcset = srcset;
-                        img.sizes = ROW_SIZES[count] || '33vw';
+                        img.sizes = buildThumbSizes(count, p.thumb);
                     }
                     attachFadeLoad(img);
                     if (p.thumbPos) img.style.objectPosition = p.thumbPos;
-                    img.src = optimizeCloudinaryUrl(p.thumb, 800, 'auto');
+                    img.src = optimizeCloudinaryUrl(p.thumb, 1280, 'auto:good');
 
                     const meta = document.createElement('div');
                     meta.className = 'project-meta';
@@ -464,11 +478,11 @@
                     img.loading = isFirstRow ? 'eager' : 'lazy';
                     if (isFirstRow) img.fetchPriority = 'high';
 
-                    const sharePct = Math.max(25, Math.min(98, Math.round((photo.ratio / totalRatio) * 96)));
-                    const srcset = buildSrcset(photo.src, [640, 1080, 1600, 2048], 'auto:good');
+                    const sharePct = Math.max(28, Math.min(100, Math.round((photo.ratio / totalRatio) * 100)));
+                    const srcset = buildSrcset(photo.src, [900, 1280, 1680, 2200], 'auto:good');
                     if (srcset) {
                         img.srcset = srcset;
-                        img.sizes = `(max-width: 768px) 95vw, ${sharePct}vw`;
+                        img.sizes = `(max-width: 768px) 96vw, ${sharePct}vw`;
                     }
                     attachFadeLoad(img);
                     img.src = optimizeCloudinaryUrl(photo.src, 1280, 'auto:good');
