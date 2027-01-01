@@ -109,15 +109,53 @@
         /* CONTACT SECTION */
         #contact-view { min-height: calc(100vh - var(--header-h)); display: none; flex-direction: column; justify-content: center; align-items: center; }
         #contact-view.active { display: flex; }
-        .contact-content { width: 100%; max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8rem; padding: 4rem 0; }
+
+        @media (min-width: 1025px) {
+            body.contact-active { overflow: hidden; }
+            body.contact-active header { background: transparent; backdrop-filter: none; right: auto; width: fit-content; }
+            #contact-view.active {
+                height: 100vh;
+                min-height: 100vh;
+                padding: 0;
+                overflow: hidden;
+            }
+        }
+
+        .contact-content {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0;
+            padding: 0;
+            align-items: stretch;
+        }
+
+        .contact-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: calc(var(--header-h) + 1.5rem) clamp(2.5rem, 6vw, 6.5rem) 3rem clamp(2rem, 5vw, 5.5rem);
+            min-height: 0;
+        }
+
+        .contact-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted-color);
+            margin-bottom: 1.2rem;
+        }
 
         .contact-left h2 {
-            font-size: 5.2rem;
+            font-size: clamp(3rem, 4.9vw, 5rem);
             font-weight: 900;
-            line-height: 1.1;
+            line-height: 1.02;
             text-transform: uppercase;
-            letter-spacing: -3px;
-            margin-bottom: 2.5rem;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.3rem;
             color: var(--text-color);
             display: flex;
             flex-direction: column;
@@ -125,33 +163,165 @@
         }
 
         .contact-line {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.2em;
+            gap: 0.22em;
         }
 
         .contact-avatar {
-            height: 0.75em;
-            width: 0.75em;
+            height: 0.78em;
+            width: 0.78em;
             aspect-ratio: 1 / 1;
             border-radius: 50%;
-            object-fit: cover;
             border: 2px solid var(--text-color);
-            display: inline-block;
+            background: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.08em;
             flex-shrink: 0;
+            overflow: hidden;
         }
 
-        .contact-left p { font-size: 1.45rem; color: var(--muted-color); max-width: 500px; }
-        .contact-links { display: flex; flex-direction: column; gap: 2rem; justify-content: center; padding-left: 5rem; }
-        .social-link { display: flex; align-items: center; gap: 1.5rem; text-decoration: none; color: var(--text-color); font-size: 1.55rem; font-weight: 700; text-transform: uppercase; transition: color 0.3s, padding-left 0.3s, border-bottom-color 0.3s; padding: 1.3rem 0; border-bottom: 2px solid #eee; }
-        .social-link svg { width: 35px; height: 2rem; flex-shrink: 0; fill: currentColor; }
-        .social-link:hover { color: var(--muted-color); padding-left: 20px; border-bottom-color: #000; }
+        .contact-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .contact-subtitle {
+            font-size: 1.1rem;
+            color: #666666;
+            letter-spacing: 0.02em;
+            max-width: 480px;
+            line-height: 1.5;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 560px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 1.08rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-bottom-color 0.3s ease;
+            padding: 1.15rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .social-link-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .social-link-left span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .social-link svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; }
+
+        .social-arrow {
+            font-size: 1.15rem;
+            font-weight: 400;
+            opacity: 0.4;
+            flex-shrink: 0;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .social-link:hover {
+            padding-left: 12px;
+            border-bottom-color: #000000;
+        }
+
+        .social-link:hover .social-arrow {
+            opacity: 1;
+            transform: translate(4px, -4px);
+        }
+
+        .contact-right {
+            position: relative;
+            height: 100vh;
+            width: auto;
+            aspect-ratio: 1080 / 1922;
+            max-width: 50vw;
+            overflow: hidden;
+            background: #141414;
+            justify-self: end;
+        }
+
+        .contact-portrait-frame {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .contact-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .contact-right:hover .contact-portrait-frame img {
+            transform: scale(1.02);
+        }
+
+        .contact-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 3rem 1.75rem 1.35rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.22) 55%, rgba(0,0,0,0) 100%);
+            color: rgba(255,255,255,0.92);
+            pointer-events: none;
+        }
+
+        .contact-caption-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: none;
+        }
+
+        .contact-caption-role {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.75);
+        }
 
         @media (max-width: 1024px) {
             .row-4 { grid-template-columns: repeat(2, 1fr); }
-            .contact-content { grid-template-columns: 1fr; gap: 4rem; padding: 2rem; }
-            .contact-links { padding-left: 0; }
-            .contact-left h2 { font-size: 4rem; }
+            .contact-content { grid-template-columns: 1fr; height: auto; gap: 2.5rem; padding: 1.5rem 0 3rem; max-width: 680px; margin: 0 auto; }
+            .contact-left { padding: 0; gap: 2.5rem; }
+            .contact-right { order: -1; height: auto; width: fit-content; max-width: 100%; aspect-ratio: auto; justify-self: center; }
+            .contact-portrait-frame { width: auto; height: auto; }
+            .contact-portrait-frame img { width: auto; height: auto; max-height: 75vh; max-width: 100%; }
+            .contact-left h2 { font-size: 3.6rem; }
         }
 
         @media (max-width: 768px) {
@@ -163,7 +333,12 @@
             .grid-row { grid-template-columns: 1fr !important; }
             .gallery-row { flex-direction: column !important; }
             .gallery-item { flex: none !important; width: 100%; }
-            .contact-left h2 { font-size: 3rem; }
+            .contact-content { gap: 2rem; padding: 0.5rem 0 2rem; }
+            .contact-left { gap: 2rem; }
+            .contact-left h2 { font-size: 2.75rem; }
+            .contact-subtitle { font-size: 1rem; }
+            .social-link { font-size: 0.95rem; padding: 1.05rem 0; }
+            .contact-caption { padding: 2.2rem 1.15rem 1rem; }
         }
     </style>
 </head>
@@ -199,29 +374,52 @@
     <main id="contact-view" class="view-section">
         <div class="contact-content">
             <div class="contact-left">
-                <h2>
-                    <span>Let's make</span>
-                    <span>something</span>
-                    <span class="contact-line">
-                        great.
-                        <img src="contactavatar.avif" alt="My Profile" class="contact-avatar" loading="lazy" decoding="async" width="64" height="64">
-                    </span>
-                </h2>
-                <p>Architecture • Interior • 3D Visualization</p>
+                <div>
+                    <div class="contact-eyebrow">Kroma — Contact</div>
+                    <h2>
+                        <span>Let's make</span>
+                        <span>something</span>
+                        <span class="contact-line">
+                            great.
+                            <span class="contact-avatar">
+                                <img src="logo-kroma-v2.webp" alt="Kroma" decoding="async" width="64" height="64">
+                            </span>
+                        </span>
+                    </h2>
+                    <p class="contact-subtitle">Architecture • Interior • 3D Visualization</p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:kienpham840@gmail.com" class="social-link">
+                        <span class="social-link-left">
+                            <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>
+                            <span>kienpham840@gmail.com</span>
+                        </span>
+                        <span class="social-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.facebook.com/kien4198" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <span class="social-link-left">
+                            <svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
+                            <span>facebook.com/kien4198</span>
+                        </span>
+                        <span class="social-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="https://www.instagram.com/kromaviz/" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <span class="social-link-left">
+                            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                            <span>@kromaviz</span>
+                        </span>
+                        <span class="social-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
-            <div class="contact-links">
-                <a href="mailto:kienpham840@gmail.com" class="social-link">
-                    <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M64 112c-8.8 0-16 7.2-16 16v22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1V128c0-8.8-7.2-16-16-16H64zM48 212.2V384c0 8.8 7.2 16 16 16H448c8.8 0 16-7.2 16-16V212.2L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64H448c35.3 0 64 28.7 64 64V384c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V128z"/></svg>
-                    <span>kienpham840@gmail.com</span>
-                </a>
-                <a href="https://www.facebook.com/kien4198" target="_blank" rel="noopener noreferrer" class="social-link">
-                    <svg viewBox="0 0 320 512" aria-hidden="true"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>
-                    <span>facebook.com/kien4198</span>
-                </a>
-                <a href="https://www.instagram.com/kromaviz/" target="_blank" rel="noopener noreferrer" class="social-link">
-                    <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
-                    <span>@kromaviz</span>
-                </a>
+            <div class="contact-right">
+                <div class="contact-portrait-frame">
+                    <img src="contact-portrait.webp" alt="Phạm Đức Kiên — 3D Visualization Artist" loading="lazy" decoding="async" width="1080" height="1922">
+                </div>
+                <div class="contact-caption">
+                    <span class="contact-caption-name">Phạm Đức Kiên</span>
+                    <span class="contact-caption-role">3D Visualization Artist</span>
+                </div>
             </div>
         </div>
     </main>
@@ -512,6 +710,7 @@
 
             homeNavLink.classList.toggle('active', isHome || isProject);
             contactNavLink.classList.toggle('active', isContact);
+            document.body.classList.toggle('contact-active', isContact);
 
             if (saveHistory) {
                 let viewName = 'work';
@@ -530,10 +729,14 @@
 
         // HISTORY MANAGEMENT
         function updateURL(params) {
-            const url = new URL(window.location);
-            url.search = "";
-            Object.keys(params).forEach(key => url.searchParams.set(key, params[key]));
-            window.history.pushState(params, "", url);
+            try {
+                const url = new URL(window.location);
+                url.search = "";
+                Object.keys(params).forEach(key => url.searchParams.set(key, params[key]));
+                window.history.pushState(params, "", url);
+            } catch (_) {
+                // Safe fallback when previewing offline via file://
+            }
         }
 
         function handleRouting() {
